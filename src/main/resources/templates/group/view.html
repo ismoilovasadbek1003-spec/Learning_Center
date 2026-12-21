@@ -1,25 +1,79 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org"
->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>view page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${group.name}">G64</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #fff; color: #1b1a17; font: 17px/1.5 Rubik, system-ui, "Segoe UI", sans-serif; }
+        a { color: #1b1a17; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .band { padding: 20px 5vw 150px; background: #ffd23f; }
+        .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; max-width: 1168px; margin: 0 auto; font-weight: 500; }
+        .lang { display: flex; gap: 16px; }
+        .lang .on { font-weight: 700; text-decoration: underline; }
+
+        main { max-width: 600px; margin: -100px auto 0; padding: 0 5vw 56px; }
+        .card { border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 8px 24px rgba(27, 26, 23, .13); }
+        .photo { display: block; width: 100%; aspect-ratio: 5 / 3; object-fit: cover; }
+        .no-photo { display: grid; place-items: center; background: #efece3; }
+        .info { display: flex; flex-direction: column; gap: 22px; padding: 28px 32px 32px; }
+        h1 { margin: 0; font-size: 48px; line-height: 1.05; font-weight: 700; overflow-wrap: anywhere; }
+        dl { display: grid; gap: 12px; margin: 0; }
+        dl div { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #e7e3d8; }
+        dt { color: #5e5a50; }
+        dd { margin: 0; font-weight: 600; text-align: right; }
+        .full { color: #b3261e; }
+        .join { display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 12px; background: #ffd23f; font-weight: 600; }
+        .join.off { background: #efece3; color: #5e5a50; }
+        .links { display: flex; justify-content: space-between; gap: 16px; }
+        .delete { color: #b3261e; }
+    </style>
 </head>
-
 <body th:object="${group}">
+<div class="band">
+    <div class="top">
+        <a th:href="@{/home}">← <span th:text="#{app.home}">Home</span></a>
+        <div class="lang">
+            <a th:href="@{/groups/{id}(id=*{id}, lang='uz')}" th:classappend="${#locale.language == 'uz'} ? 'on'">O'zbekcha</a>
+            <a th:href="@{/groups/{id}(id=*{id}, lang='en')}" th:classappend="${#locale.language == 'en'} ? 'on'">English</a>
+        </div>
+    </div>
+</div>
 
-<h1 th:text="*{name}"></h1>
+<main>
+    <div class="card">
+        <img class="photo" th:if="*{image}" th:src="@{/groups/image/{n}(n=*{image})}" alt="">
+        <div class="photo no-photo" th:unless="*{image}">
+            <svg width="110" height="110" viewBox="0 0 96 96" fill="none" stroke="#8d8775" stroke-width="6" stroke-linecap="round" aria-hidden="true">
+                <circle cx="48" cy="32" r="16"/>
+                <path d="M16 80c4-19 16-26 32-26s28 7 32 26"/>
+            </svg>
+        </div>
 
-<img th:if="*{image}" th:src="@{/groups/image/{n}(n=*{image})}" width="200">
-
-<p><span th:text="#{group.course}"></span>: <span th:text="*{courseName}"></span></p>
-<p><span th:text="#{group.count}"></span>: <span th:text="*{studentCount} + ' / ' + *{capacity}"></span></p>
-
-<a th:href="@{/groups/{id}/join(id=*{id})}" th:text="#{group.join}"></a>
-<br>
-<a th:href="@{/groups}" th:text="#{app.back}"></a>
-
+        <div class="info">
+            <h1 th:text="*{name}">G64</h1>
+            <dl>
+                <div><dt>ID</dt><dd th:text="*{id}">1</dd></div>
+                <div><dt th:text="#{group.course}">Course</dt><dd th:text="*{courseName}">Java Backend</dd></div>
+                <div><dt th:text="#{group.count}">Students</dt><dd th:text="|*{studentCount} / *{capacity}|">18 / 20</dd></div>
+                <div>
+                    <dt th:text="#{group.free}">Free seats</dt>
+                    <dd class="full" th:if="*{studentCount >= capacity}" th:text="#{group.full}">Full</dd>
+                    <dd th:unless="*{studentCount >= capacity}" th:text="*{capacity - studentCount}">2</dd>
+                </div>
+            </dl>
+            <a class="join" th:classappend="*{studentCount >= capacity} ? 'off'"
+               th:href="@{/groups/{id}/join(id=*{id})}" th:text="#{group.join}">Join</a>
+            <div class="links">
+                <a th:href="@{/groups}">← <span th:text="#{app.back}">Back</span></a>
+                <a class="delete" th:href="@{/groups/delete/{id}(id=*{id})}" th:text="#{group.delete}">Delete</a>
+            </div>
+        </div>
+    </div>
+</main>
 </body>
-
 </html>

@@ -3,6 +3,10 @@ package uz.pdp.group.controller;
 import jakarta.servlet.http.Cookie;
 
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.core.io.Resource;
+import org.springframework.http.MediaType;
+import org.springframework.http.MediaTypeFactory;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -35,6 +39,18 @@ public class GroupController {
         return "group/list";
     }
 
+    @GetMapping("/{id}")
+    public ModelAndView view(@PathVariable("id") Integer id, HttpServletResponse response) {
+        Group group = groupService.findById(id);
+
+        Cookie cookie = new Cookie("lastGroup", group.getName());
+        cookie.setPath("/");
+        response.addCookie(cookie);
+
+        ModelAndView modelAndView = new ModelAndView("group/view");
+        modelAndView.addObject("group", group);
+        return modelAndView;
+    }
 
     @GetMapping("/add")
     public String addPage() {
@@ -45,26 +61,29 @@ public class GroupController {
     public String add(@ModelAttribute GroupDto groupDto,
                       @RequestParam(value = "file", required = false) MultipartFile file) throws IOException {
         groupService.save(groupDto, file);
-        return "redirect:groups";
+        return "redirect:/groups";
     }
 
     @GetMapping("/delete/{id}")
     public String delete(@PathVariable("id") Integer id) {
         groupService.delete(id);
-        return "redirect:";
+        return "redirect:/groups";
     }
 
-    @GetMapping("/{id}")
-    public ModelAndView view(@PathVariable("id") Integer id, HttpServletResponse response){
-        Group group = groupService.findById(id);
+    @GetMapping("/{id}/join")
+    public String join(@PathVariable("id") Integer id) {
+        groupService.join(id);
+        return "redirect:/groups/" + id;
+    }
 
-        Cookie cookie = new Cookie("lastGroup", group.getName());
-        cookie.setPath("/");
-        response.addCookie(cookie);
-
-        ModelAndView modelAndView = new ModelAndView("group/view");
-        modelAndView.addObject("group",group);
-        return modelAndView;
+    @GetMapping("/image/{name:.+}")
+    public ResponseEntity<Resource> image(@PathVariable("name") String name) {
+        Resource image = groupService.findImage(name);
+        if (image == null) {
+            return ResponseEntity.notFound().build();
+        }
+        MediaType type = MediaTypeFactory.getMediaType(name).orElse(MediaType.APPLICATION_OCTET_STREAM);
+        return ResponseEntity.ok().contentType(type).body(image);
     }
 
 

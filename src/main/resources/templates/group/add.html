@@ -1,44 +1,71 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org"
->
+<html th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Group add page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="#{group.addTitle}">New group</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #fff; color: #10203a; font: 16px/1.5 Manrope, system-ui, "Segoe UI", sans-serif; }
+        a { color: #1d4ed8; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 18px 5vw; border-bottom: 1px solid #e3e8f1; font-weight: 600; }
+        .lang { display: flex; gap: 16px; }
+        .lang .on { color: #10203a; font-weight: 800; }
+
+        main { max-width: 640px; margin: 0 auto; padding: 44px 5vw 56px; }
+        h1 { margin: 0 0 28px; font-size: 44px; line-height: 1.1; font-weight: 800; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 28px; border: 1px solid #e3e8f1; border-radius: 14px; }
+        .wide { grid-column: 1 / -1; }
+        label { display: block; margin-bottom: 6px; color: #51607a; font-size: 14px; font-weight: 600; }
+        input { width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid #b9c4d8; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+        input:focus { outline: 3px solid #c9d8fb; border-color: #1d4ed8; }
+        .buttons { display: flex; align-items: center; gap: 24px; font-weight: 600; }
+        button { min-height: 48px; padding: 0 28px; border: 0; border-radius: 10px; background: #1d4ed8; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+        @media (max-width: 520px) { form { grid-template-columns: 1fr; padding: 20px; } }
+    </style>
 </head>
 <body>
+<div class="top">
+    <a th:href="@{/home}">← <span th:text="#{app.home}">Home</span></a>
+    <div class="lang">
+        <a th:href="@{/groups/add(lang='uz')}" th:classappend="${#locale.language == 'uz'} ? 'on'">O'zbekcha</a>
+        <a th:href="@{/groups/add(lang='en')}" th:classappend="${#locale.language == 'en'} ? 'on'">English</a>
+    </div>
+</div>
 
-<form th:action="@{/groups/add}" method="post" enctype="multipart/form-data">
-    <p>
-        <label class="name">Nomi</label>
-        <input type="text" name="name" class="name">
-    </p>
+<main>
+    <h1 th:text="#{group.addTitle}">New group</h1>
 
-    <p>
-        <label class="kurs">Kurs</label>
-        <input type="text" name="kurs" class="kurs">
-    </p>
-
-    <p>
-        <label class="orinlar">O'rinlar</label>
-        <input type="number" name="O'rinlar" class="orinlar">
-    </p>
-
-    <p>
-        <label class="talabasoni">Talabalar</label>
-        <input type="number" name="talabaSoni" class="talabasoni">
-    </p>
-
-    <p>
-        <label class="photo">Rasm</label>
-        <input type="file" name="photo" class="photo">
-    </p>
-
-    <button type="submit">Saqlash</button>
-
-</form>
-
-<a th:href="@{/groups}"></a>
-
+    <!-- name="..." qiymatlari GroupDto maydonlari bilan bir xil bo'lishi shart -->
+    <form th:action="@{/groups/add}" method="post" enctype="multipart/form-data">
+        <div class="wide">
+            <label for="name" th:text="#{group.name}">Name</label>
+            <input type="text" id="name" name="name" maxlength="100" required>
+        </div>
+        <div class="wide">
+            <label for="courseName" th:text="#{group.course}">Course</label>
+            <input type="text" id="courseName" name="courseName" maxlength="100" required>
+        </div>
+        <div>
+            <label for="capacity" th:text="#{group.capacity}">Capacity</label>
+            <input type="number" id="capacity" name="capacity" min="1" required>
+        </div>
+        <div>
+            <label for="studentCount" th:text="#{group.count}">Students</label>
+            <input type="number" id="studentCount" name="studentCount" min="0" value="0" required>
+        </div>
+        <div class="wide">
+            <label for="file" th:text="#{group.image}">Image</label>
+            <input type="file" id="file" name="file" accept="image/*">
+        </div>
+        <div class="wide buttons">
+            <button type="submit" th:text="#{group.save}">Save</button>
+            <a th:href="@{/groups}" th:text="#{app.back}">Back</a>
+        </div>
+    </form>
+</main>
 </body>
 </html>

@@ -1,10 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html  th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>full page</title>
+    <style>
+        body { max-width: 560px; margin: 15vh auto 0; padding: 0 20px; color: #10203a; font: 17px/1.5 system-ui, "Segoe UI", sans-serif; }
+        h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.15; color: #b42318; }
+        p { margin: 0 0 8px; overflow-wrap: anywhere; }
+        a { display: inline-block; margin-top: 16px; color: #1d4ed8; font-weight: 600; }
+    </style>
 </head>
 <body>
-
+<h1 th:text="#{group.fullTitle}"></h1>
+<p th:text="${message}"></p>
+<a th:href="@{/groups}" th:text="#{app.back}">Back</a>
 </body>
 </html>
