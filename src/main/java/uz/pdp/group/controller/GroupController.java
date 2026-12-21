@@ -1,7 +1,6 @@
 package uz.pdp.group.controller;
 
 import jakarta.servlet.http.Cookie;
-
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,7 +11,6 @@ import uz.pdp.group.dto.GroupDto;
 import uz.pdp.group.entity.Group;
 import uz.pdp.group.service.GroupService;
 
-import javax.swing.*;
 import java.io.IOException;
 
 @Controller
@@ -55,7 +53,7 @@ public class GroupController {
     }
 
     @GetMapping("/{id}")
-    public ModelAndView view(@PathVariable("id") Integer id, HttpServletResponse response){
+    public ModelAndView view(@PathVariable("id") Integer id, HttpServletResponse response) {
         Group group = groupService.findById(id);
 
         Cookie cookie = new Cookie("lastGroup", group.getName());
@@ -63,7 +61,7 @@ public class GroupController {
         response.addCookie(cookie);
 
         ModelAndView modelAndView = new ModelAndView("group/view");
-        modelAndView.addObject("group",group);
+        modelAndView.addObject("group", group);
         return modelAndView;
     }
 

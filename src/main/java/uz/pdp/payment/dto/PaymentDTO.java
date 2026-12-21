@@ -11,4 +11,5 @@ public record PaymentDTO(String studentName,
                          LocalDate date,
                          String reseipt,
                          String genName,
-                         MultipartFile multipartFile) {}
+                         MultipartFile multipartFile) {
+}

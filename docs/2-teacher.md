@@ -5,14 +5,14 @@ Branch: `feature/teacher`
 
 ## Model: `Teacher`
 
-| Maydon | Tip | Misol |
-|--------|-----|-------|
-| `id` | `Integer` | 1 |
-| `fullName` | `String` | Shoxrux Ergashev |
-| `subject` | `String` | Java |
-| `experience` | `Integer` | 5 (yil) |
-| `photo` | `String` | o'qituvchi rasmi nomi (README 7-band), papka: `learning-center-uploads/teacher` |
-| `cv` | `String` | rezyume PDF fayli nomi, bo'sh bo'lishi mumkin |
+| Maydon       | Tip       | Misol                                                                           |
+|--------------|-----------|---------------------------------------------------------------------------------|
+| `id`         | `Integer` | 1                                                                               |
+| `fullName`   | `String`  | Shoxrux Ergashev                                                                |
+| `subject`    | `String`  | Java                                                                            |
+| `experience` | `Integer` | 5 (yil)                                                                         |
+| `photo`      | `String`  | o'qituvchi rasmi nomi (README 7-band), papka: `learning-center-uploads/teacher` |
+| `cv`         | `String`  | rezyume PDF fayli nomi, bo'sh bo'lishi mumkin                                   |
 
 ## 1. Majburiy qism
 
@@ -29,7 +29,7 @@ sahifalar: `teacher/list.html`, `teacher/view.html`, `teacher/add.html`, `teache
 3. Fayl 2 MB dan katta bo'lsa (`cvFile.getSize() > 2 * 1024 * 1024`) `FileTooLargeException` tashlanadi.
 4. Ikkala exception `TeacherExceptionHandler`'da ushlanadi va `teacher/file-error.html` sahifasida xabar chiqadi.
 5. `GET /teachers/cv/{name:.+}` — faylni yuklab berish: `ResponseEntity<Resource>` + `MediaType.APPLICATION_PDF`
-   + header `Content-Disposition: attachment; filename="<name>"`. Shunda brauzer faylni ochmaydi, yuklab oladi.
+    + header `Content-Disposition: attachment; filename="<name>"`. Shunda brauzer faylni ochmaydi, yuklab oladi.
 6. `view.html` da "Rezyumeni yuklab olish" linki (`th:if="*{cv}"`).
 
 ## Tekshirish

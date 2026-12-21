@@ -49,8 +49,8 @@ public class GroupService {
     public Group findById(Integer id) {
         var sql = "select * from groups where id=?";
         BeanPropertyRowMapper<Group> mapper = BeanPropertyRowMapper.newInstance(Group.class);
-        List<Group> list = jdbcTemplate.query(sql, mapper,id);
-        if (list.isEmpty()){
+        List<Group> list = jdbcTemplate.query(sql, mapper, id);
+        if (list.isEmpty()) {
             throw new GroupNotFoundException("Group not found by given id : " + id);
         }
         return list.get(0);

@@ -1,9 +1,12 @@
 package uz.pdp.payment.dao;
+
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
-import org.springframework.jdbc.core.namedparam.*;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import uz.pdp.payment.entity.Payment;
 import uz.pdp.payment.entity.PaymentType;
 import uz.pdp.payment.excetption.InvalidPaymentAmountException;
-import uz.pdp.payment.entity.Payment;
+
 import java.sql.Types;
 import java.util.List;
 
@@ -34,7 +37,6 @@ public class PaymentDAO {
                 .addValue("genName", payment.getGenName());
         namedParameterJdbcTemplate.update(sql, params);
     }
-
 
 
     public List<Payment> findAllPayment() {
@@ -89,6 +91,7 @@ public class PaymentDAO {
         MapSqlParameterSource params = new MapSqlParameterSource("type", type.name());
         return namedParameterJdbcTemplate.queryForObject(sql, params, Double.class);
     }
+
     public double getTotal() {
         var sql = "select sum(amount) from payments";
         MapSqlParameterSource params = new MapSqlParameterSource();

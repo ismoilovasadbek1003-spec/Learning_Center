@@ -1,16 +1,17 @@
 package uz.pdp.teacher.exception;
 
-import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
+@ControllerAdvice
 public class TeacherExceptionHandler {
-
     @ExceptionHandler(TeacherNotFoundException.class)
-    public String notFound(TeacherNotFoundException e, HttpServletRequest request, Model model) {
-        model.addAttribute("message", e.getMessage());
-        model.addAttribute("path", request.getRequestURL());
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public String handleNotFound(TeacherNotFoundException ex, Model model) {
+        model.addAttribute("message", ex.getMessage());
         return "teacher/not-found";
     }
-
 }

@@ -6,9 +6,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import uz.pdp.teacher.service.FileStorageService;
-import uz.pdp.teacher.exception.InvalidFileException;
 import uz.pdp.teacher.entity.Teacher;
+import uz.pdp.teacher.exception.TeacherNotFoundException;
+import uz.pdp.teacher.service.FileStorageService;
 import uz.pdp.teacher.service.TeacherService;
 
 @Controller
@@ -43,20 +43,21 @@ public class TeacherController {
 
     @ResponseBody
     @PostMapping("/save")
-    public String saveTeacher(@ModelAttribute Teacher teacher) {
+    public String saveTeacher(@ModelAttribute("teacher") Teacher teacher) {
         teacherService.save(teacher);
         return "save";
     }
 
     @PostMapping("/{id}/delete")
-    public String delete(@PathVariable Integer id) {
+    public String delete(@PathVariable("id") Integer id) {
         teacherService.delete(id);
         return "redirect:/teachers";
     }
+
     @PostMapping("/add")
-    public String add(@RequestParam String fullName,
-                      @RequestParam String subject,
-                      @RequestParam Integer experience,
+    public String add(@RequestParam(name = "fullName") String fullName,
+                      @RequestParam(name = "subject") String subject,
+                      @RequestParam(name = "experience") Integer experience,
                       @RequestParam(value = "file", required = false) MultipartFile file,
                       @RequestParam(value = "cvFile", required = false) MultipartFile cvFile) {
 
@@ -64,7 +65,7 @@ public class TeacherController {
         String cv;
         try {
             cv = storage.saveCv(cvFile);
-        } catch (InvalidFileException e) {
+        } catch (TeacherNotFoundException e) {
             storage.delete(photo);
             throw e;
         }
@@ -78,8 +79,9 @@ public class TeacherController {
                 .build());
         return "redirect:/teachers";
     }
+
     @GetMapping("/photo/{filename:.+}")
-    public ResponseEntity<Resource> photo(@PathVariable String filename) {
+    public ResponseEntity<Resource> photo(@PathVariable("filename") String filename) {
         Resource resource = storage.load(filename);
         if (resource == null) return ResponseEntity.notFound().build();
         MediaType type = MediaTypeFactory.getMediaType(resource).orElse(MediaType.APPLICATION_OCTET_STREAM);
@@ -87,7 +89,7 @@ public class TeacherController {
     }
 
     @GetMapping("/cv/{filename:.+}")
-    public ResponseEntity<Resource> downloadCv(@PathVariable String filename) {
+    public ResponseEntity<Resource> downloadCv(@PathVariable("filename") String filename) {
         Resource resource = storage.load(filename);
         if (resource == null) return ResponseEntity.notFound().build();
         return ResponseEntity.ok()
