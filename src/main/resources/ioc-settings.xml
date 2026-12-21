@@ -9,20 +9,24 @@
           p:driverClassName="org.postgresql.Driver"
           p:url="jdbc:postgresql://localhost:5432/learning_center"
           p:username="postgres"
-          p:password="A83631303"/>
+          p:password="kamron1234"
+    />
     <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"
           p:dataSource-ref="dataSource"
+    />
+    <bean id="teacherService" class="uz.pdp.teacher.service.TeacherService"
+          c:jdbcTemplate-ref="jdbcTemplate"
+    />
+    <bean id="namedParameterJdbcTemplate"
+          class="org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate"
+          c:dataSource-ref="dataSource"
     />
 
     <bean id="namedParameterJdbcTemplate" class="org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate"
           c:dataSource-ref="dataSource"
     />
-
-    <bean id="groupService" class="uz.pdp.group.service.GroupService"
-          c:jdbcTemplate-ref="jdbcTemplate"
+    <bean id="paymentDAO" class="uz.pdp.payment.dao.PaymentDAO"
+          c:namedParameterJdbcTemplate-ref="namedParameterJdbcTemplate"
     />
 
-    <bean id="paymentDAO" class="uz.pdp.payment.dao.PaymentDAO"
-          c:_0-ref="namedParameterJdbcTemplate"/>
 </beans>
-

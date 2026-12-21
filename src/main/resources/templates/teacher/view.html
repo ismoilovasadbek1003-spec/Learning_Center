@@ -1,22 +1,45 @@
 <!DOCTYPE html>
 <html lang="uz" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title th:text="${teacher.fullName}">O'qituvchi</title></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${teacher.fullName}">O'qituvchi</title>
+    <style>
+        :root{--bg:#f3f6f5;--card:#fff;--ink:#17302a;--muted:#5d716b;--line:#d8e2df;--board:#1f4d3f;--chalk:#f2c94c}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+        a{color:var(--board)}
+        .top{background:var(--board);border-bottom:4px solid var(--chalk);padding:14px 20px;display:flex;gap:24px}
+        .top a{color:#fff;text-decoration:none;font-weight:600}
+        main{max-width:960px;margin:32px auto;padding:0 16px}
+        h1{font:700 2rem/1.2 Georgia,serif;margin:0 0 20px;overflow-wrap:anywhere}
+        .profile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}
+        .profile img{width:220px;max-width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+        dl{flex:1;min-width:220px;margin:0}
+        dt{color:var(--muted);font-size:.9rem}
+        dd{margin:0 0 14px;font-size:1.15rem;overflow-wrap:anywhere}
+        .btn{display:inline-block;background:var(--board);color:#fff;border-radius:8px;padding:10px 18px;font-weight:600;font-size:1rem;text-decoration:none}
+        .btn:hover{filter:brightness(1.15)}
+        :focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+    </style>
+</head>
 <body th:object="${teacher}">
-<p><a th:href="@{/}">Bosh sahifa</a></p>
-<h1 th:text="*{fullName}"></h1>
-
-<img th:if="*{photo}" th:src="@{/teachers/photo/{name}(name=*{photo})}"
-     width="250" alt="rasm">
-
-<ul>
-    <li>ID: <span th:text="*{id}"></span></li>
-    <li>Fan: <span th:text="*{subject}"></span></li>
-    <li>Tajriba (yil): <span th:text="*{experience}"></span></li>
-</ul>
-
-<p th:if="*{cv}">
-    <a th:href="@{/teachers/cv/{name}(name=*{cv})}">Rezumeni yuklab olish</a>
-</p>
-<p><a th:href="@{/teachers}">Orqaga</a></p>
+<nav class="top">
+    <a th:href="@{/}">Bosh sahifa</a>
+    <a th:href="@{/teachers}">O'qituvchilar</a>
+</nav>
+<main>
+    <h1 th:text="*{fullName}"></h1>
+    <div class="profile">
+        <img th:if="*{photo}" th:src="@{/teachers/photo/{name}(name=*{photo})}" alt="rasm">
+        <dl>
+            <dt>ID</dt><dd th:text="*{id}"></dd>
+            <dt>Fan</dt><dd th:text="*{subject}"></dd>
+            <dt>Tajriba (yil)</dt><dd th:text="*{experience}"></dd>
+            <dd th:if="*{cv}"><a class="btn" th:href="@{/teachers/cv/{name}(name=*{cv})}">Rezyumeni yuklab olish</a></dd>
+        </dl>
+    </div>
+    <p><a th:href="@{/teachers}">Orqaga</a></p>
+</main>
 </body>
 </html>

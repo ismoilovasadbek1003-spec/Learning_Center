@@ -1,34 +1,72 @@
 <!DOCTYPE html>
 <html lang="uz" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title>O'qituvchilar</title></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>O'qituvchilar</title>
+    <style>
+        :root{--bg:#f3f6f5;--card:#fff;--ink:#17302a;--muted:#5d716b;--line:#d8e2df;--board:#1f4d3f;--chalk:#f2c94c;--danger:#b42318}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+        a{color:var(--board)}
+        .top{background:var(--board);border-bottom:4px solid var(--chalk);padding:14px 20px;display:flex;gap:24px}
+        .top a{color:#fff;text-decoration:none;font-weight:600}
+        .top a:hover{text-decoration:underline}
+        main{max-width:960px;margin:32px auto;padding:0 16px}
+        h1{font:700 2rem/1.2 Georgia,serif;margin:0 0 20px}
+        .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+        .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+        table{width:100%;border-collapse:collapse}
+        th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+        th{font-size:.9rem;color:var(--muted)}
+        tbody tr:hover{background:#f7faf9}
+        tbody tr:last-child td{border-bottom:0}
+        td form{margin:0}
+        .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--line);font-weight:700}
+        .btn{display:inline-block;background:var(--board);color:#fff;border:1px solid var(--board);border-radius:8px;padding:10px 18px;font:600 1rem system-ui,sans-serif;text-decoration:none;cursor:pointer}
+        .btn:hover{filter:brightness(1.15)}
+        .btn.danger{background:transparent;color:var(--danger);border-color:var(--danger);padding:6px 12px;font-size:.9rem}
+        :focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+        .empty{padding:32px;text-align:center;color:var(--muted)}
+    </style>
+</head>
 <body>
-<p><a th:href="@{/}">Bosh sahifa</a></p>
-<h1>O'qituvchilar</h1>
-<p><a th:href="@{/teachers/add}">Qo'shish</a></p>
-<table border="1" cellpadding="8" style="border-collapse: collapse">
-    <thead>
-    <tr>
-        <th>ID</th><th>Rasm</th><th>F.I.Sh</th><th>Fan</th><th>Tajriba (yil)</th><th>Amallar</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="t : ${teachers}">
-        <td th:text="${t.id}"></td>
-        <td>
-            <img th:if="${t.photo}" th:src="@{/teachers/photo/{name}(name=${t.photo})}"
-                 width="60" height="60" alt="rasm">
-        </td>
-        <td><a th:href="@{/teachers/{id}(id=${t.id})}" th:text="${t.fullName}"></a></td>
-        <td th:text="${t.subject}"></td>
-        <td th:text="${t.experience}"></td>
-        <td>
-            <form th:action="@{/teachers/{id}/delete(id=${t.id})}" method="post"
-                  onsubmit="return confirm('O\'chirilsinmi?')">
-                <button type="submit">O'chirish</button>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+<nav class="top">
+    <a th:href="@{/}">Bosh sahifa</a>
+    <a th:href="@{/teachers}">O'qituvchilar</a>
+</nav>
+<main>
+    <div class="head">
+        <h1>O'qituvchilar</h1>
+        <a class="btn" th:href="@{/teachers/add}">Qo'shish</a>
+    </div>
+    <div class="card">
+        <table>
+            <thead>
+            <tr><th>ID</th><th>Rasm</th><th>F.I.Sh</th><th>Fan</th><th>Tajriba (yil)</th><th>Amallar</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="t : ${teachers}">
+                <td th:text="${t.id}"></td>
+                <td>
+                    <img class="avatar" th:if="${t.photo}" th:src="@{/teachers/photo/{name}(name=${t.photo})}" alt="rasm">
+                    <span class="avatar" th:unless="${t.photo}"
+                          th:text="${#strings.isEmpty(t.fullName)} ? '?' : ${#strings.substring(t.fullName,0,1)}"></span>
+                </td>
+                <td><a th:href="@{/teachers/{id}(id=${t.id})}" th:text="${t.fullName}"></a></td>
+                <td th:text="${t.subject}"></td>
+                <td th:text="${t.experience}"></td>
+                <td>
+                    <form th:action="@{/teachers/{id}/delete(id=${t.id})}" method="post"
+                          onsubmit="return confirm('O\'chirilsinmi?')">
+                        <button class="btn danger" type="submit">O'chirish</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div class="empty" th:if="${#lists.isEmpty(teachers)}">Hozircha o'qituvchi yo'q.</div>
+    </div>
+</main>
 </body>
 </html>

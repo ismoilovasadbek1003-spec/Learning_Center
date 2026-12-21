@@ -48,7 +48,7 @@
             <span th:case="'ADVANCED'" th:text="#{course.level.advanced}">Yuqori</span>
         </td>
 
-                            <td th:text="${#numbers.formatDecimal(course.price, 0, 'WHITESPACE', 0, 'POINT')}">1 200 000</td>
+        <td th:text="${#numbers.formatDecimal(course.price, 0, 'WHITESPACE', 0, 'POINT')}">1 200 000</td>
 
         <td><span th:text="${course.durationMonths}">8</span> <span th:text="#{course.months}">oy</span></td>
         <td><a th:href="@{/courses/{id}(id=${course.id})}" th:text="#{course.view}">Ko'rish</a></td>

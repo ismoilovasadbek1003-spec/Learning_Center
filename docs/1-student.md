@@ -5,14 +5,14 @@ Branch: `feature/student`
 
 ## Model: `Student`
 
-| Maydon | Tip | Misol |
-|--------|-----|-------|
-| `id` | `Integer` | 1 |
-| `fullName` | `String` | Ali Valiyev |
-| `phone` | `String` | +998901234567 |
-| `age` | `Integer` | 19 |
-| `active` | `Boolean` | true |
-| `photo` | `String` | talaba rasmi nomi (README 7-band), papka: `learning-center-uploads/student` |
+| Maydon     | Tip       | Misol                                                                       |
+|------------|-----------|-----------------------------------------------------------------------------|
+| `id`       | `Integer` | 1                                                                           |
+| `fullName` | `String`  | Ali Valiyev                                                                 |
+| `phone`    | `String`  | +998901234567                                                               |
+| `age`      | `Integer` | 19                                                                          |
+| `active`   | `Boolean` | true                                                                        |
+| `photo`    | `String`  | talaba rasmi nomi (README 7-band), papka: `learning-center-uploads/student` |
 
 ## 1. Majburiy qism
 

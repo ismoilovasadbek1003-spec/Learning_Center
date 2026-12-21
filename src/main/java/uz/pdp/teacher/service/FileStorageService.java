@@ -4,7 +4,7 @@ import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import uz.pdp.teacher.exception.InvalidFileException;
+import uz.pdp.teacher.exception.TeacherNotFoundException;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -48,7 +48,7 @@ public class FileStorageService {
         String type = file.getContentType() == null ? "" : file.getContentType();
 
         if (!allowedExt.contains(ext) || !type.startsWith(contentType)) {
-            throw new InvalidFileException(errorMessage);
+            throw new TeacherNotFoundException(errorMessage);
         }
 
         String name = UUID.randomUUID() + (suffix == null ? "" : "-" + suffix) + ext;

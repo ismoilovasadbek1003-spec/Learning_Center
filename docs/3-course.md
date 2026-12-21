@@ -5,14 +5,14 @@ Branch: `feature/course`
 
 ## Model: `Course`
 
-| Maydon | Tip | Misol |
-|--------|-----|-------|
-| `id` | `Integer` | 1 |
-| `name` | `String` | Java Backend |
-| `level` | `String` | `BEGINNER` / `INTERMEDIATE` / `ADVANCED` |
-| `price` | `Double` | 1200000 |
-| `durationMonths` | `Integer` | 8 |
-| `image` | `String` | kurs muqovasi rasmi nomi (README 7-band), papka: `learning-center-uploads/course` |
+| Maydon           | Tip       | Misol                                                                             |
+|------------------|-----------|-----------------------------------------------------------------------------------|
+| `id`             | `Integer` | 1                                                                                 |
+| `name`           | `String`  | Java Backend                                                                      |
+| `level`          | `String`  | `BEGINNER` / `INTERMEDIATE` / `ADVANCED`                                          |
+| `price`          | `Double`  | 1200000                                                                           |
+| `durationMonths` | `Integer` | 8                                                                                 |
+| `image`          | `String`  | kurs muqovasi rasmi nomi (README 7-band), papka: `learning-center-uploads/course` |
 
 ## 1. Majburiy qism
 

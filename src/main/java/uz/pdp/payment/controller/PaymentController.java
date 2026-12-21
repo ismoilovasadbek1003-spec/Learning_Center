@@ -1,23 +1,28 @@
 
 package uz.pdp.payment.controller;
 
-import org.springframework.core.io.*;
-import org.springframework.http.*;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.MediaType;
+import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import uz.pdp.payment.entity.Payment;
 import uz.pdp.payment.dto.PaymentDTO;
+import uz.pdp.payment.entity.Payment;
 import uz.pdp.payment.entity.PaymentType;
 import uz.pdp.payment.service.PaymentService;
 
 import java.io.IOException;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.util.*;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 
 
 @Controller

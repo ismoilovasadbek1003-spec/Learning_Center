@@ -5,14 +5,14 @@ Branch: `feature/payment`
 
 ## Model: `Payment`
 
-| Maydon | Tip | Misol |
-|--------|-----|-------|
-| `id` | `Integer` | 1 |
-| `studentName` | `String` | Ali Valiyev |
-| `amount` | `Double` | 1200000 |
-| `type` | `String` | `CASH` / `CARD` |
-| `date` | `LocalDate` | 2026-12-01 |
-| `receipt` | `String` | to'lov cheki rasmi nomi (README 7-band), papka: `learning-center-uploads/payment` |
+| Maydon        | Tip         | Misol                                                                             |
+|---------------|-------------|-----------------------------------------------------------------------------------|
+| `id`          | `Integer`   | 1                                                                                 |
+| `studentName` | `String`    | Ali Valiyev                                                                       |
+| `amount`      | `Double`    | 1200000                                                                           |
+| `type`        | `String`    | `CASH` / `CARD`                                                                   |
+| `date`        | `LocalDate` | 2026-12-01                                                                        |
+| `receipt`     | `String`    | to'lov cheki rasmi nomi (README 7-band), papka: `learning-center-uploads/payment` |
 
 > Formadan `LocalDate` olish uchun maydon ustiga `@DateTimeFormat(pattern = "yyyy-MM-dd")` qo'ying,
 > formada `<input type="date" name="date">`.

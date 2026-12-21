@@ -1,8 +1,8 @@
 package uz.pdp.payment.service;
 
 import org.springframework.stereotype.Component;
-import uz.pdp.payment.entity.Payment;
 import uz.pdp.payment.dao.PaymentDAO;
+import uz.pdp.payment.entity.Payment;
 import uz.pdp.payment.entity.PaymentType;
 import uz.pdp.payment.excetption.PaymentNotFoundException;
 
@@ -60,7 +60,6 @@ public class PaymentService {
     public double getTotalPayments(PaymentType paymentType) {
         return paymentDAO.getTotal(paymentType);
     }
-
 
 
 }
