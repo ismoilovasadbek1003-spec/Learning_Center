@@ -22,9 +22,6 @@
           c:dataSource-ref="dataSource"
     />
 
-    <bean id="namedParameterJdbcTemplate" class="org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate"
-          c:dataSource-ref="dataSource"
-    />
     <bean id="paymentDAO" class="uz.pdp.payment.dao.PaymentDAO"
           c:namedParameterJdbcTemplate-ref="namedParameterJdbcTemplate"
     />
